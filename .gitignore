@@ -1,0 +1,41 @@
+# Java and Maven
+target/
+*.class
+*.log
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+.run/
+
+# VS Code
+.vscode/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+application-local.properties
+application-local.yml
+application-local.yaml
+
+# Frontend
+node_modules/
+dist/
+build/
+coverage/
+
+# Python - future AI service
+__pycache__/
+.venv/
+*.pyc
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.swp
