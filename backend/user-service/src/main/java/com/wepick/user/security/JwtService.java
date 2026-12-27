@@ -25,6 +25,10 @@ public class JwtService {
     @Value("${wepick.jwt.issuer}")
     private String issuer;
 
+    public long getExpirationInSeconds() {
+        return expiration / 1000;
+    }
+
     // Generate signing key
 
     private SecretKey getSigningKey() {

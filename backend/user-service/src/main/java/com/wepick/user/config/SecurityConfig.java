@@ -1,5 +1,6 @@
 package com.wepick.user.config;
 
+import com.wepick.user.security.CustomUserDetailsService;
 import com.wepick.user.security.JwtAuthenticationFilter;
 
 import jakarta.servlet.http.HttpServletResponse;
@@ -11,17 +12,19 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
 
-import org.springframework.security.config.annotation.web
-        .builders.HttpSecurity;
-import org.springframework.security.config.annotation.web
-        .configuration.EnableWebSecurity;
-import org.springframework.security.config.annotation.web
-        .configurers.AbstractHttpConfigurer;
-import org.springframework.security.config.http
-        .SessionCreationPolicy;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.ProviderManager;
+import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
+
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
+import org.springframework.security.config.http.SessionCreationPolicy;
+
+import org.springframework.security.crypto.password.PasswordEncoder;
+
 import org.springframework.security.web.SecurityFilterChain;
-import org.springframework.security.web.authentication
-        .UsernamePasswordAuthenticationFilter;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 @Configuration
 @EnableWebSecurity
@@ -30,23 +33,45 @@ public class SecurityConfig {
 
     private final JwtAuthenticationFilter jwtFilter;
 
+    // 1. Authentication Provider
+
+    @Bean
+    public DaoAuthenticationProvider authenticationProvider(
+            CustomUserDetailsService userDetailsService,
+            PasswordEncoder passwordEncoder) {
+
+        DaoAuthenticationProvider provider =
+                new DaoAuthenticationProvider(userDetailsService);
+
+        provider.setPasswordEncoder(passwordEncoder);
+
+        return provider;
+    }
+
+    // 2. Authentication Manager
+
+    @Bean
+    public AuthenticationManager authenticationManager(
+            DaoAuthenticationProvider provider) {
+
+        return new ProviderManager(provider);
+    }
+
+    // 3. Security Filter Chain
+
     @Bean
     public SecurityFilterChain securityFilterChain(
-            HttpSecurity http) throws Exception {
+            HttpSecurity http,
+            DaoAuthenticationProvider provider)
+            throws Exception {
 
         http
 
-                // Disable CSRF for Bearer-token API
-
                 .csrf(AbstractHttpConfigurer::disable)
-
-                // Disable default login mechanisms
 
                 .formLogin(AbstractHttpConfigurer::disable)
 
                 .httpBasic(AbstractHttpConfigurer::disable)
-
-                // Stateless authentication
 
                 .sessionManagement(session ->
                         session.sessionCreationPolicy(
@@ -54,9 +79,11 @@ public class SecurityConfig {
                         )
                 )
 
-                // Endpoint authorization
+                .authenticationProvider(provider)
 
                 .authorizeHttpRequests(auth -> auth
+
+                        // Public endpoints
 
                         .requestMatchers(
                                 HttpMethod.POST,
@@ -70,10 +97,22 @@ public class SecurityConfig {
                                 "/actuator/health"
                         ).permitAll()
 
+                        // Customer-only endpoints
+
+                        .requestMatchers(
+                                "/api/users/customer/**"
+                        ).hasRole("CUSTOMER")
+
+                        // Driver-only endpoints
+
+                        .requestMatchers(
+                                "/api/users/driver/**"
+                        ).hasRole("DRIVER")
+
+                        // Remaining endpoints
+
                         .anyRequest().authenticated()
                 )
-
-                // Handle authentication and access errors
 
                 .exceptionHandling(ex -> ex
 
@@ -122,8 +161,6 @@ public class SecurityConfig {
                         )
                 )
 
-                // Add JWT filter
-
                 .addFilterBefore(
                         jwtFilter,
                         UsernamePasswordAuthenticationFilter.class
@@ -132,7 +169,7 @@ public class SecurityConfig {
         return http.build();
     }
 
-    // Prevent duplicate servlet filter registration
+    // Prevent duplicate filter registration
 
     @Bean
     public FilterRegistrationBean<JwtAuthenticationFilter>
