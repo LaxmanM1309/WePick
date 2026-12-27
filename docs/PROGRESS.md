@@ -2,9 +2,10 @@
 
 ## Current Checkpoint
 
-- Current step: M01 — Project Initialization
-- Current module: M01.06 — Git initialization and first commit
-- Status: In Progress
+- Completed step: M01 — Project Initialization
+- Status: Completed
+- Next module: M02.01 — Functional requirements and use cases
+- Completion date: December 28, 2026
 
 ## Completed Modules
 
@@ -13,7 +14,7 @@
 - [x] M01.03 — Spring Initializr and User Service setup
 - [x] M01.04 — PostgreSQL database configuration
 - [x] M01.05 — First REST endpoint and Actuator health check
-- [ ] M01.06 — Git initialization and first commit
+- [x] M01.06 — Git initialization and first commit
 
 ## Environment
 
@@ -90,3 +91,11 @@ Read MASTER_PROMPT.md, MODULES.md and this file before continuing.
 Do not regenerate the User Service or repeat PostgreSQL configuration.
 
 Complete M01.06 before starting M02.
+
+## GitHub Repository
+
+- URL: https://github.com/LaxmanM1309/WePick
+- Branch: main
+- Initial commit: bdbc1c0
+- Remote: origin
+- Push status: Successful
