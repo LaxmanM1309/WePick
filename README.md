@@ -10,17 +10,18 @@ WePick aims to provide a secure and scalable platform for vehicle relocation, dr
 
 WePick follows a microservices architecture with independently deployable services and database-per-service ownership.
 
-| Service | Port | Status |
-|---|---|---|
-| API Gateway | 8080 | Planned |
-| User Service | 8081 | Initialized |
-| Booking Service | 8082 | Planned |
-| Driver Service | 8083 | Planned |
-| Tracking Service | 8084 | Planned |
+| Service          | Port | Status      |
+| ---------------- | ---- | ----------- |
+| API Gateway      | 8080 | Planned     |
+| User Service     | 8081 | Initialized |
+| Booking Service  | 8082 | Planned     |
+| Driver Service   | 8083 | Planned     |
+| Tracking Service | 8084 | Planned     |
 
 ## Technology Stack
 
 ### Backend
+
 - Java 21 (target version)
 - Spring Boot
 - Spring Data JPA
@@ -29,6 +30,7 @@ WePick follows a microservices architecture with independently deployable servic
 - Maven
 
 ### Planned Technologies
+
 - Spring Security and JWT
 - Spring Cloud Gateway
 - React and TypeScript
@@ -47,11 +49,11 @@ WePick follows a microservices architecture with independently deployable servic
 
 ## Available Endpoints
 
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | /api/users/health | User Service health response |
-| GET | /actuator/health | Application health |
-| GET | /actuator/health/db | Database health |
+| Method | Endpoint            | Description                  |
+| ------ | ------------------- | ---------------------------- |
+| GET    | /api/users/health   | User Service health response |
+| GET    | /actuator/health    | Application health           |
+| GET    | /actuator/health/db | Database health              |
 
 ## Running Locally
 
@@ -69,8 +71,8 @@ The User Service runs at http://localhost:8081.
 
 ## Development Roadmap
 
-- [ ] Project initialization and repository setup
-- [ ] Database design and API planning
+- [x] Project initialization and repository setup
+- [x] Database design and API planning
 - [ ] User Service
 - [ ] Booking Service
 - [ ] Driver Service

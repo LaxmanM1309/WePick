@@ -38,6 +38,7 @@ The initial GPS implementation will use simulated location data.
 ## 5. Technology stack
 
 Primary:
+
 - Java 21
 - Spring Boot
 - Maven
@@ -56,6 +57,7 @@ Primary:
 - Postman
 
 Advanced:
+
 - Redis
 - Apache Kafka
 - Docker
@@ -65,16 +67,17 @@ Advanced:
 - AWS
 
 Optional:
+
 - Python FastAPI for future AI/ML features.
 
 ## 6. Microservices
 
-| Service | Port | Database |
-|---|---|---|
-| API Gateway | 8080 | None |
-| User Service | 8081 | wepick_users |
-| Booking Service | 8082 | wepick_bookings |
-| Driver Service | 8083 | wepick_drivers |
+| Service          | Port | Database        |
+| ---------------- | ---- | --------------- |
+| API Gateway      | 8080 | None            |
+| User Service     | 8081 | wepick_users    |
+| Booking Service  | 8082 | wepick_bookings |
+| Driver Service   | 8083 | wepick_drivers  |
 | Tracking Service | 8084 | wepick_tracking |
 
 PostgreSQL runs on port 5432.

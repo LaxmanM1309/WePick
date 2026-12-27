@@ -99,3 +99,30 @@ Complete M01.06 before starting M02.
 - Initial commit: bdbc1c0
 - Remote: origin
 - Push status: Successful
+
+## Current Checkpoint
+
+- Completed: M01 — Project Initialization
+- Completed: M02 — Database Design and API Planning
+- Next: M03.01 — User Entity and Repository
+- Development deadline: January 15, 2027
+- Daily commitment: 2 hours
+- Project scope: Resume-worthy MVP
+
+## M02 Progress
+
+- [x] M02.01 — Functional requirements
+- [x] M02.02 — Microservice responsibilities
+- [x] M02.03 — Entities and relationships
+- [x] M02.04 — Database schema design
+- [x] M02.05 — REST API contracts
+- [x] M02.06 — Booking lifecycle
+
+## Design Reference
+
+docs/SYSTEM_DESIGN.md
+
+## Deferred Technologies
+
+Kafka, Redis, Grafana, Prometheus, Kubernetes,
+AI integration and production infrastructure.
