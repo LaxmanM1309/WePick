@@ -97,18 +97,6 @@ public class SecurityConfig {
                                 "/actuator/health"
                         ).permitAll()
 
-                        // Customer-only endpoints
-
-                        .requestMatchers(
-                                "/api/users/customer/**"
-                        ).hasRole("CUSTOMER")
-
-                        // Driver-only endpoints
-
-                        .requestMatchers(
-                                "/api/users/driver/**"
-                        ).hasRole("DRIVER")
-
                         // Remaining endpoints
 
                         .anyRequest().authenticated()
