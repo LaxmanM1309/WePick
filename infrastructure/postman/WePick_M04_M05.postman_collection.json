@@ -1,0 +1,970 @@
+{
+  "info": {
+    "name": "WePick \u2014 M04/M05 Local Workflow",
+    "description": "Execute requests in order against isolated test databases; no real secrets. Login and booking responses save collection variables. See docs/M04_M05_RUNBOOK.md.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "user_url",
+      "value": "http://localhost:8081"
+    },
+    {
+      "key": "booking_url",
+      "value": "http://localhost:8082"
+    },
+    {
+      "key": "driver_url",
+      "value": "http://localhost:8083"
+    },
+    {
+      "key": "suffix",
+      "value": ""
+    },
+    {
+      "key": "demo_password",
+      "value": "WePickDemoPass123!"
+    },
+    {
+      "key": "customer_token",
+      "value": ""
+    },
+    {
+      "key": "driver_token",
+      "value": ""
+    },
+    {
+      "key": "driver_user_id",
+      "value": ""
+    },
+    {
+      "key": "booking_id",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "01 Register customer",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{user_url}}/api/users/register",
+          "host": [
+            "{{user_url}}"
+          ],
+          "path": [
+            "api",
+            "users",
+            "register"
+          ]
+        },
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Demo Customer\",\n  \"email\": \"customer-{{suffix}}@example.test\",\n  \"password\": \"{{demo_password}}\",\n  \"phone\": \"9000000000\",\n  \"role\": \"CUSTOMER\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set('suffix', Date.now().toString());"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 201', () => pm.response.to.have.status(201));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 Register driver",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{user_url}}/api/users/register",
+          "host": [
+            "{{user_url}}"
+          ],
+          "path": [
+            "api",
+            "users",
+            "register"
+          ]
+        },
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Demo Driver\",\n  \"email\": \"driver-{{suffix}}@example.test\",\n  \"password\": \"{{demo_password}}\",\n  \"phone\": \"9000000000\",\n  \"role\": \"DRIVER\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 201', () => pm.response.to.have.status(201));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 Login customer",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{user_url}}/api/users/login",
+          "host": [
+            "{{user_url}}"
+          ],
+          "path": [
+            "api",
+            "users",
+            "login"
+          ]
+        },
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"customer-{{suffix}}@example.test\",\n  \"password\": \"{{demo_password}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "if (pm.response.code < 300) pm.collectionVariables.set('customer_token', pm.response.json().token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 Login driver",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{user_url}}/api/users/login",
+          "host": [
+            "{{user_url}}"
+          ],
+          "path": [
+            "api",
+            "users",
+            "login"
+          ]
+        },
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"driver-{{suffix}}@example.test\",\n  \"password\": \"{{demo_password}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "if (pm.response.code < 300) pm.collectionVariables.set('driver_token', pm.response.json().token);",
+              "if (pm.response.code < 300) pm.collectionVariables.set('driver_user_id', pm.response.json().user.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 Create driver profile",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{driver_url}}/api/drivers/profile",
+          "host": [
+            "{{driver_url}}"
+          ],
+          "path": [
+            "api",
+            "drivers",
+            "profile"
+          ]
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{driver_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"licenseNumber\": \"WEPICK{{suffix}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+              "pm.test('Demo verification', () => pm.expect(pm.response.json().verificationStatus === 'VERIFIED').to.be.true);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 Make driver available",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{driver_url}}/api/drivers/availability",
+          "host": [
+            "{{driver_url}}"
+          ],
+          "path": [
+            "api",
+            "drivers",
+            "availability"
+          ]
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{driver_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"availability\": \"AVAILABLE\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Available', () => pm.expect(pm.response.json().availability === 'AVAILABLE').to.be.true);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 Estimate fare",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{booking_url}}/api/bookings/estimate",
+          "host": [
+            "{{booking_url}}"
+          ],
+          "path": [
+            "api",
+            "bookings",
+            "estimate"
+          ]
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{customer_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"vehicleType\": \"CAR\",\n  \"distanceKm\": 50\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Fare is INR 900', () => pm.expect(pm.response.json().estimatedFare === 900).to.be.true);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "08 Create booking",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{booking_url}}/api/bookings",
+          "host": [
+            "{{booking_url}}"
+          ],
+          "path": [
+            "api",
+            "bookings"
+          ]
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{customer_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"pickupLocation\": \"Sathy\",\n  \"dropLocation\": \"Coimbatore\",\n  \"vehicleType\": \"CAR\",\n  \"distanceKm\": 50\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+              "if (pm.response.code < 300) pm.collectionVariables.set('booking_id', pm.response.json().id);",
+              "pm.test('Assigned (requires isolated eligible driver)', () => pm.expect(pm.response.json().status === 'DRIVER_ASSIGNED').to.be.true);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "09 Customer history",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{booking_url}}/api/bookings/my",
+          "host": [
+            "{{booking_url}}"
+          ],
+          "path": [
+            "api",
+            "bookings",
+            "my"
+          ]
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{customer_token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "10 Driver assigned bookings",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{booking_url}}/api/bookings/assigned",
+          "host": [
+            "{{booking_url}}"
+          ],
+          "path": [
+            "api",
+            "bookings",
+            "assigned"
+          ]
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{driver_token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "11 Driver accept",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "url": {
+          "raw": "{{booking_url}}/api/bookings/{{booking_id}}/accept",
+          "host": [
+            "{{booking_url}}"
+          ],
+          "path": [
+            "api",
+            "bookings",
+            "{{booking_id}}",
+            "accept"
+          ]
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{driver_token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Accepted', () => pm.expect(pm.response.json().status === 'ACCEPTED').to.be.true);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "12 Journey PICKED_UP",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{booking_url}}/api/bookings/{{booking_id}}/status",
+          "host": [
+            "{{booking_url}}"
+          ],
+          "path": [
+            "api",
+            "bookings",
+            "{{booking_id}}",
+            "status"
+          ]
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{driver_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"PICKED_UP\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('PICKED_UP', () => pm.expect(pm.response.json().status === 'PICKED_UP').to.be.true);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "13 Journey IN_TRANSIT",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{booking_url}}/api/bookings/{{booking_id}}/status",
+          "host": [
+            "{{booking_url}}"
+          ],
+          "path": [
+            "api",
+            "bookings",
+            "{{booking_id}}",
+            "status"
+          ]
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{driver_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"IN_TRANSIT\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('IN_TRANSIT', () => pm.expect(pm.response.json().status === 'IN_TRANSIT').to.be.true);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "14 Journey DELIVERED",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{booking_url}}/api/bookings/{{booking_id}}/status",
+          "host": [
+            "{{booking_url}}"
+          ],
+          "path": [
+            "api",
+            "bookings",
+            "{{booking_id}}",
+            "status"
+          ]
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{driver_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"DELIVERED\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('DELIVERED', () => pm.expect(pm.response.json().status === 'DELIVERED').to.be.true);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "15 Driver available after delivery",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{driver_url}}/api/drivers/me",
+          "host": [
+            "{{driver_url}}"
+          ],
+          "path": [
+            "api",
+            "drivers",
+            "me"
+          ]
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{driver_token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Released', () => pm.expect(pm.response.json().availability === 'AVAILABLE').to.be.true);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "16 Create second booking",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{booking_url}}/api/bookings",
+          "host": [
+            "{{booking_url}}"
+          ],
+          "path": [
+            "api",
+            "bookings"
+          ]
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{customer_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"pickupLocation\": \"Sathy\",\n  \"dropLocation\": \"Coimbatore\",\n  \"vehicleType\": \"CAR\",\n  \"distanceKm\": 50\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+              "if (pm.response.code < 300) pm.collectionVariables.set('booking_id', pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "17 Cancel booking",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "url": {
+          "raw": "{{booking_url}}/api/bookings/{{booking_id}}/cancel",
+          "host": [
+            "{{booking_url}}"
+          ],
+          "path": [
+            "api",
+            "bookings",
+            "{{booking_id}}",
+            "cancel"
+          ]
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{customer_token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Cancelled', () => pm.expect(pm.response.json().status === 'CANCELLED').to.be.true);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "18 Driver released",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{driver_url}}/api/drivers/me",
+          "host": [
+            "{{driver_url}}"
+          ],
+          "path": [
+            "api",
+            "drivers",
+            "me"
+          ]
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{driver_token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Released', () => pm.expect(pm.response.json().availability === 'AVAILABLE').to.be.true);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "19 Set driver offline",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{driver_url}}/api/drivers/availability",
+          "host": [
+            "{{driver_url}}"
+          ],
+          "path": [
+            "api",
+            "drivers",
+            "availability"
+          ]
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{driver_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"availability\": \"OFFLINE\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

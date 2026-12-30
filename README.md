@@ -1,97 +1,54 @@
 # WePick
 
-A microservices-based vehicle relocation platform connecting vehicle owners with drivers for convenient intercity vehicle transportation.
+A microservices-based vehicle relocation platform connecting vehicle owners with drivers for intercity vehicle transportation.
 
-## Project Overview
+## Architecture
 
-WePick aims to provide a secure and scalable platform for vehicle relocation, driver assignment, fare estimation, booking management and real-time vehicle tracking.
+| Service | Port | Database | Implementation |
+|---|---:|---|---|
+| API Gateway | 8080 | None | Planned (M06) |
+| User Service | 8081 | wepick_users | M03 (existing) |
+| Booking Service | 8082 | wepick_bookings | M04 |
+| Driver Service | 8083 | wepick_drivers | M05 |
+| Tracking Service | 8084 | wepick_tracking | Planned (M07) |
 
-## Planned Architecture
+Java 21, Spring Boot 4.2.1, Spring Security, JWT, Spring Web MVC, Spring Data JPA, PostgreSQL and Maven. Independent services communicate through REST. React, WebSocket, Kafka, Redis and production monitoring are planned.
 
-WePick follows a microservices architecture with independently deployable services and database-per-service ownership.
+## Current features
 
-| Service          | Port | Status      |
-| ---------------- | ---- | ----------- |
-| API Gateway      | 8080 | Planned     |
-| User Service     | 8081 | Initialized |
-| Booking Service  | 8082 | Planned     |
-| Driver Service   | 8083 | Planned     |
-| Tracking Service | 8084 | Planned     |
+- User registration, login and JWT authentication (M03).
+- Customer fare estimation, booking creation, ownership-protected retrieval/history and cancellation.
+- Driver profile, simulated verification, availability and deterministic assignment.
+- Database-locked driver reservation and durable attempt keys.
+- Driver accept/reject and journey lifecycle, with reservation release.
+- Unit and HTTP/database integration test sources and an end-to-end smoke script.
 
-## Technology Stack
+## Running locally
 
-### Backend
+Follow [M04/M05 runbook](docs/M04_M05_RUNBOOK.md) for SQL, environment variables, launching all three services, tests and Postman. User Service source remains as supplied. No credentials are included. A Java 21 JDK and PostgreSQL are required.
 
-- Java 21 (target version)
-- Spring Boot
-- Spring Data JPA
-- Hibernate
-- PostgreSQL
-- Maven
+## Documentation
 
-### Planned Technologies
+- [System design](docs/SYSTEM_DESIGN.md)
+- [Booking Service](docs/BOOKING_SERVICE.md)
+- [Driver Service](docs/DRIVER_SERVICE.md)
+- [Verification report](docs/M04_M05_VERIFICATION.md)
+- [Progress](docs/PROGRESS.md)
+- [Roadmap](docs/MODULES.md)
 
-- Spring Security and JWT
-- Spring Cloud Gateway
-- React and TypeScript
-- WebSocket
-- Redis
-- Apache Kafka
-- Docker
-- Prometheus and Grafana
+## Status
 
-## Current Implementation
+- [x] M01 Project initialization
+- [x] M02 System design
+- [x] M03 User Service
+- [x] M04 Booking Service source
+- [x] M05 Driver Service source
+- [ ] M06 API Gateway
+- [ ] M07 Tracking Service
+- [ ] M08 React Frontend
+- [ ] M09 Scalability
+- [ ] M10 Production readiness
 
-- Spring Boot User Service initialization
-- PostgreSQL database connectivity
-- Custom REST health endpoint
-- Spring Boot Actuator health monitoring
+Source implementation checkmarks are distinct from deployment status. Verification details and limitations are documented.
 
-## Available Endpoints
-
-| Method | Endpoint            | Description                  |
-| ------ | ------------------- | ---------------------------- |
-| GET    | /api/users/health   | User Service health response |
-| GET    | /actuator/health    | Application health           |
-| GET    | /actuator/health/db | Database health              |
-
-## Running Locally
-
-1. Install Java 21 and PostgreSQL.
-2. Create the wepick_users database and wepick_user database account.
-3. Configure the DB_PASSWORD environment variable.
-4. Navigate to backend/user-service.
-5. Run the application using the Maven Wrapper.
-
-Windows:
-
-    .\mvnw.cmd spring-boot:run
-
-The User Service runs at http://localhost:8081.
-
-## Development Roadmap
-
-- [x] Project initialization and repository setup
-- [x] Database design and API planning
-- [ ] User Service
-- [ ] Booking Service
-- [ ] Driver Service
-- [ ] API Gateway
-- [ ] Tracking Service
-- [ ] Frontend integration
-- [ ] Scalability and event-driven architecture
-- [ ] Testing, monitoring and deployment
-
-## Project Documentation
-
-Refer to the docs directory for architecture decisions, development modules and progress checkpoints.
-
-## Author
-
-Laxman M
-
-Built as a hands-on software engineering project focused on backend development, microservices and distributed systems.
-
-## Project Status
-
-Under active development.
+Author: Laxman M

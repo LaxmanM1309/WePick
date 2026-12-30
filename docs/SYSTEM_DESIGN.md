@@ -224,3 +224,16 @@ A customer can register, log in, create a relocation booking, receive a driver a
 A driver can register, create a driver profile, manage availability, accept bookings and update trip status.
 
 The complete workflow must be demonstrable locally and documented on GitHub.
+
+
+## 14. M04/M05 implementation refinements
+
+- Booking.driverId refers to the driver's **User Service user ID**; Driver.id is the separate profile primary key.
+- Booking has optimistic version, lastRejectedDriverId and a nullable private reservationKey (UUID).
+- Driver has verificationStatus, activeBookingId and activeReservationKey (each active reference uniquely constrained), version and timestamps. A separate ReservationAttempt table stores the UUID, bookingId, closed flag, timestamp and version.
+- POST /api/bookings/{id}/assign retries matching. The booking service commits a durable attempt key before REST. Driver Service row-locks reservation attempts and candidate drivers, returns the same reservation on retry, and permanently closes released/no-match attempts to block stale calls.
+- PATCH /internal/drivers/{userId}/availability accepts only BUSY for the specified booking and UUID. POST /internal/drivers/reservations/{bookingId}/release accepts the UUID in its body. Internal endpoints require X-WePick-Internal-Secret; do not route them through the public gateway.
+- Driver verification is simulated by default for the local demo. A new profile starts OFFLINE. Real verification, geospatial matching and automatic retries are deferred.
+- Backend services independently validate User Service JWTs. REST calls have bounded connection/read timeouts. No distributed transaction; idempotent commands and manual retry address recoverable inconsistencies.
+- Booking history is paginated with a limit of 100 and deterministic order. Invalid transitions return 409; inaccessible booking IDs return 404.
+- See BOOKING_SERVICE.md, DRIVER_SERVICE.md and M04_M05_RUNBOOK.md for exact implemented API contracts and limitations. This section supersedes earlier API/schema details where they differ.

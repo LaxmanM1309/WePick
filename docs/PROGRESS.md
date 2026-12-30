@@ -1,128 +1,57 @@
 # WePick — Development Progress
 
-## Current Checkpoint
+## Current checkpoint
 
-- Completed step: M01 — Project Initialization
-- Status: Completed
-- Next module: M02.01 — Functional requirements and use cases
-- Completion date: December 28, 2026
+- M01 — Project Initialization: complete (user confirmed)
+- M02 — System Design: complete (user confirmed)
+- M03 — User Service: complete (user confirmed; existing source preserved)
+- M04 — Booking Service: implementation delivered; see verification report.
+- M05 — Driver Service: implementation delivered; see verification report.
+- Next: M06.01 — API Gateway initialization, after local verification and Git commit.
 
-## Completed Modules
+## M04 implementation checklist
 
-- [x] M01.01 — Development environment setup
-- [x] M01.02 — Initial repository structure
-- [x] M01.03 — Spring Initializr and User Service setup
-- [x] M01.04 — PostgreSQL database configuration
-- [x] M01.05 — First REST endpoint and Actuator health check
-- [x] M01.06 — Git initialization and first commit
+- [x] M04.01 Spring Boot service initialization
+- [x] M04.02 Booking database and entities
+- [x] M04.03 Booking status enumeration
+- [x] M04.04 Booking DTOs and repository
+- [x] M04.05 Fare estimation logic
+- [x] M04.06 Create booking API
+- [x] M04.07 Retrieval and paginated history
+- [x] M04.08 Valid booking status transitions
+- [x] M04.09 Cancellation
+- [x] M04.10 Automated test sources and documentation
+
+## M05 implementation checklist
+
+- [x] M05.01 Service initialization
+- [x] M05.02 Driver profile and database
+- [x] M05.03 Driver availability management
+- [x] M05.04 Simulated verification status
+- [x] M05.05 Deterministic matching logic
+- [x] M05.06 Booking assignment via REST
+- [x] M05.07 Accept and reject
+- [x] M05.08 Duplicate reservation prevention
+- [x] M05.09 Journey start and completion
+- [x] M05.10 Automated test sources and documentation
+
+These checkmarks mean the source implementation exists. Local environment setup, verification and GitHub push are the user's next tasks; see docs/M04_M05_VERIFICATION.md for tests actually performed.
 
 ## Environment
 
-- Target Java version: 21 LTS
-- IDE: IntelliJ IDEA
-- Build tool: Maven
-- Database: PostgreSQL
-- Architecture: Microservices
-- Repository strategy: Monorepo
+Java 21, Spring Boot 4.2.1, Maven, PostgreSQL. Monorepo with one independent DB per service. User 8081 (wepick_users), Booking 8082 (wepick_bookings), Driver 8083 (wepick_drivers). Future Gateway 8080, Tracking 8084.
 
-Actual Java SDK and Spring Boot versions should be confirmed from the local configuration and pom.xml.
+## Documentation
 
-## User Service
+- BOOKING_SERVICE.md
+- DRIVER_SERVICE.md
+- M04_M05_RUNBOOK.md
+- M04_M05_VERIFICATION.md
+- SYSTEM_DESIGN.md
 
-- Group: com.wepick
-- Artifact: user-service
-- Package: com.wepick.user
-- Port: 8081
-- Database: wepick_users
-- Database user: wepick_user
-- Database password: DB_PASSWORD environment variable
+## Known technical debt
 
-## Implemented Files
+Hibernate ddl-auto=update is development-only. Real driver verification, address/route distance verification, outbox/reconciliation, reservation expiry, asymmetric JWT, TLS and production migrations are future work. M06 gateway, M07 Tracking, M08 frontend, M09 scalability and M10 production readiness remain pending.
 
-- UserServiceApplication.java
-- controller/HealthController.java
-- resources/application.properties
-- pom.xml
-
-## Verified Endpoints
-
-- GET /api/users/health — Working
-- GET /actuator/health — UP
-- GET /actuator/health/db — UP
-
-PostgreSQL database connectivity has been successfully verified through Spring Boot Actuator.
-
-## Architecture Decisions
-
-- Microservices from the beginning
-- Separate database ownership for each service
-- Single GitHub repository
-- New React frontend
-- Simulated GPS tracking initially
-- REST communication before Kafka
-- Advanced infrastructure introduced after MVP
-
-## Known Technical Debt
-
-- Hibernate ddl-auto=update is used during development.
-- Actuator health details are exposed for local testing.
-- Database migrations using Flyway will be introduced later.
-- Authentication and authorization are not yet implemented.
-- Automated tests have not yet been verified.
-
-## Current Tasks
-
-- Create root .gitignore
-- Create README.md
-- Confirm all project documentation files exist
-- Initialize Git repository
-- Review staged files for credentials
-- Create initial commit
-- Push to GitHub
-
-## Next Module
-
-M02.01 — Functional requirements and use cases.
-
-## Continuation Instructions
-
-Read MASTER_PROMPT.md, MODULES.md and this file before continuing.
-
-Do not regenerate the User Service or repeat PostgreSQL configuration.
-
-Complete M01.06 before starting M02.
-
-## GitHub Repository
-
-- URL: https://github.com/LaxmanM1309/WePick
-- Branch: main
-- Initial commit: bdbc1c0
-- Remote: origin
-- Push status: Successful
-
-## Current Checkpoint
-
-- Completed: M01 — Project Initialization
-- Completed: M02 — Database Design and API Planning
-- Next: M03.01 — User Entity and Repository
-- Development deadline: January 15, 2027
-- Daily commitment: 2 hours
-- Project scope: Resume-worthy MVP
-
-## M02 Progress
-
-- [x] M02.01 — Functional requirements
-- [x] M02.02 — Microservice responsibilities
-- [x] M02.03 — Entities and relationships
-- [x] M02.04 — Database schema design
-- [x] M02.05 — REST API contracts
-- [x] M02.06 — Booking lifecycle
-
-## Design Reference
-
-docs/SYSTEM_DESIGN.md
-
-## Deferred Technologies
-
-Kafka, Redis, Grafana, Prometheus, Kubernetes,
-AI integration and production infrastructure.
+Repository: https://github.com/LaxmanM1309/WePick
+Git push: pending user review and verification. No remote changes performed.
