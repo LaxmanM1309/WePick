@@ -237,3 +237,11 @@ The complete workflow must be demonstrable locally and documented on GitHub.
 - Backend services independently validate User Service JWTs. REST calls have bounded connection/read timeouts. No distributed transaction; idempotent commands and manual retry address recoverable inconsistencies.
 - Booking history is paginated with a limit of 100 and deterministic order. Invalid transitions return 409; inaccessible booking IDs return 404.
 - See BOOKING_SERVICE.md, DRIVER_SERVICE.md and M04_M05_RUNBOOK.md for exact implemented API contracts and limitations. This section supersedes earlier API/schema details where they differ.
+
+## 15. M06–M08 refinements
+
+- Gateway is a reactive Spring Cloud Gateway application, explicitly allowing only public API paths and the tracking WebSocket upgrade. Static upstream URLs for local deployment and exact CORS origins are configurable.
+- Tracking service owns tracking_locations (booking ID and sequential ID index). Driver-authenticated POST /api/tracking/{id}/locations or /simulate is permitted only in IN_TRANSIT. Stop with POST /api/tracking/{id}/stop. These public authenticated commands supersede the originally proposed internal start/stop APIs to avoid modifying the M04 workflow.
+- Tracking forwards the original JWT to Booking Service to validate participant ownership on each REST request, scheduled step, and WebSocket broadcast. No private internal routes are exposed.
+- WebSocket first frame is bookingId + space + JWT; unauthorized clients receive no positions. Each simulation is an in-memory linear interpolation job, not actual road routing; persisted history survives restarts.
+- React TypeScript with Tailwind and Leaflet, sessionStorage JWT, separate role-based dashboards, live simulated location and fallback polling. Frontend calls the gateway only. See GATEWAY.md, TRACKING_SERVICE.md, FRONTEND.md and M06_M08_RUNBOOK.md.

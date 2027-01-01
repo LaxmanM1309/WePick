@@ -6,13 +6,13 @@ A microservices-based vehicle relocation platform connecting vehicle owners with
 
 | Service | Port | Database | Implementation |
 |---|---:|---|---|
-| API Gateway | 8080 | None | Planned (M06) |
+| API Gateway | 8080 | None | M06 |
 | User Service | 8081 | wepick_users | M03 (existing) |
 | Booking Service | 8082 | wepick_bookings | M04 |
 | Driver Service | 8083 | wepick_drivers | M05 |
-| Tracking Service | 8084 | wepick_tracking | Planned (M07) |
+| Tracking Service | 8084 | wepick_tracking | M07 |
 
-Java 21, Spring Boot 4.2.1, Spring Security, JWT, Spring Web MVC, Spring Data JPA, PostgreSQL and Maven. Independent services communicate through REST. React, WebSocket, Kafka, Redis and production monitoring are planned.
+Java 21, Spring Boot 4.2.1, Spring Cloud Gateway, Spring Security, JWT, Spring Data JPA, PostgreSQL, Maven, React, TypeScript, Tailwind and Leaflet. Independent services communicate through REST and WebSocket. Kafka, Redis and production monitoring remain planned.
 
 ## Current features
 
@@ -21,11 +21,14 @@ Java 21, Spring Boot 4.2.1, Spring Security, JWT, Spring Web MVC, Spring Data JP
 - Driver profile, simulated verification, availability and deterministic assignment.
 - Database-locked driver reservation and durable attempt keys.
 - Driver accept/reject and journey lifecycle, with reservation release.
-- Unit and HTTP/database integration test sources and an end-to-end smoke script.
+- Unified authenticated API Gateway and private internal routes.
+- Simulated GPS ingestion, history and authorized WebSocket broadcasts.
+- Customer and driver React dashboards with booking, fare, assignment and journey controls.
+- Unit and HTTP/database test sources, frontend tests and real-service smoke script.
 
 ## Running locally
 
-Follow [M04/M05 runbook](docs/M04_M05_RUNBOOK.md) for SQL, environment variables, launching all three services, tests and Postman. User Service source remains as supplied. No credentials are included. A Java 21 JDK and PostgreSQL are required.
+Follow [M06–M08 runbook](docs/M06_M08_RUNBOOK.md) to create the tracking database, start the five services and launch the React frontend. The earlier [M04/M05 runbook](docs/M04_M05_RUNBOOK.md) covers booking and driver API contracts. No credentials are included. Java 21, PostgreSQL and Node 22.16+ are required.
 
 ## Documentation
 
@@ -33,6 +36,10 @@ Follow [M04/M05 runbook](docs/M04_M05_RUNBOOK.md) for SQL, environment variables
 - [Booking Service](docs/BOOKING_SERVICE.md)
 - [Driver Service](docs/DRIVER_SERVICE.md)
 - [Verification report](docs/M04_M05_VERIFICATION.md)
+- [Gateway](docs/GATEWAY.md)
+- [Tracking Service](docs/TRACKING_SERVICE.md)
+- [Frontend](docs/FRONTEND.md)
+- [M06–M08 verification](docs/M06_M08_VERIFICATION.md)
 - [Progress](docs/PROGRESS.md)
 - [Roadmap](docs/MODULES.md)
 
@@ -43,9 +50,9 @@ Follow [M04/M05 runbook](docs/M04_M05_RUNBOOK.md) for SQL, environment variables
 - [x] M03 User Service
 - [x] M04 Booking Service source
 - [x] M05 Driver Service source
-- [ ] M06 API Gateway
-- [ ] M07 Tracking Service
-- [ ] M08 React Frontend
+- [x] M06 API Gateway source
+- [x] M07 Tracking Service source
+- [x] M08 React Frontend source
 - [ ] M09 Scalability
 - [ ] M10 Production readiness
 
